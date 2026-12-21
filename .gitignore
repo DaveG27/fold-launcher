@@ -1,0 +1,6 @@
+fold.keystore
+*.keystore
+*.jks
+.gradle/
+build/
+local.properties
