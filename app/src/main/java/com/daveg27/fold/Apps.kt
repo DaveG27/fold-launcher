@@ -44,10 +44,12 @@ object Apps {
         } catch (_: Exception) { launchPkg(ctx, a.pkg) }
     }
 
-    fun launchPkg(ctx: Context, pkg: String): Boolean = try {
-        val i = ctx.packageManager.getLaunchIntentForPackage(pkg) ?: return false
-        ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
-    } catch (_: Exception) { false }
+    fun launchPkg(ctx: Context, pkg: String): Boolean {
+        return try {
+            val i = ctx.packageManager.getLaunchIntentForPackage(pkg) ?: return false
+            ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+        } catch (_: Exception) { false }
+    }
 
     fun installed(ctx: Context, pkg: String): Boolean = try {
         ctx.packageManager.getPackageInfo(pkg, 0); true
